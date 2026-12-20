@@ -1,48 +1,72 @@
-# Daftari Concierge
+# Akili feed
 
-A private tool for a **2-week concierge test**. Before we build a WhatsApp bot, we check that small Tanzanian sellers will keep
-sending voice notes or texts about their sales and spending.
+A personal learning feed that makes you a little smarter with every scroll. Finance, economics and AI are broken into short packs of
+five idea cards, in English and Swahili. It's built for one learner first, as a test of whether daily use actually sticks.
 
-To the seller it feels like a bot. In reality the founder:
+The live version runs as a Claude artifact. This repository holds the same page, its tests and a GitHub Pages deploy.
 
-1. receives the voice note or text on a WhatsApp Business number,
-2. pastes or uploads it here, and Gemini turns it into records,
-3. checks and confirms each record,
-4. sends the evening summary in Swahili with one tap (it opens WhatsApp with the message ready),
-5. watches the **Score** screen. The test passes if **at least 5 of 10 sellers are still sending at day 14** without reminders.
+## What it does
 
-This is not the product. It's a measuring instrument and it is **not production software**.
+| Part | What happens |
+|---|---|
+| **Feed** | Full-screen idea cards, one pack at a time: cover, five ideas (with a quick check after every three), recap, teach-back, then one real-world action. A pack is never interrupted by another. |
+| **Learning paths** | Money foundations, Economics and AI, each in five stages. Stages without a written pack are written on demand by Claude, with web search to check facts. |
+| **Memory** | Spaced repetition (Leitner boxes: 1, 3, 7, 16, 35 and 90 days). After a correct answer you grade it Hard, Good or Easy. |
+| **Deep dive, Think, Simpler** | A structured nine-step lesson on one idea, an AI sparring partner that argues against it, and a simpler rewrite. |
+| **Call** | A spoken conversation with a tutor. Hands-free: the mic opens when the tutor finishes and sends when you pause. Tap to cut in. |
+| **Library and Me** | Search your ideas and notes, weak spots, review history, minutes per day and recall rates. |
+
+## Where it works
+
+| Feature | In Claude (artifact) | On GitHub Pages or any browser |
+|---|---|---|
+| Seed packs, quizzes, spaced repetition, library, progress | Yes | Yes |
+| Progress synced across devices | Yes, in your private Claude storage | No, this browser only |
+| Writing new packs, Deep dive, Think, Simpler, teach-back feedback | Yes | No (the buttons are hidden) |
+| Listen and Call (voice out) | Yes | No |
+| Voice input (mic) | Chrome-based browsers and the Claude desktop app only. The Claude phone app may not support it: use your phone keyboard's mic instead. | No |
+
+The page asks for each capability through `window.claude.use(...)` and hides whatever isn't available, so it never breaks outside Claude.
 
 ## How data is handled
 
+This is technical hygiene, not a legal compliance statement.
+
 | What | Where |
 |---|---|
-| Traders, consent (time, version, purpose), confirmed records | Only in the founder's browser (`localStorage`) on one device |
-| Message text, transcripts, voice notes | **Not stored.** Held in memory while being checked, then discarded |
-| Each message being read | Sent to Google's Gemini API (outside Tanzania) |
-| Gemini API key | Only in the founder's browser. Never in the code or the build (CI fails if a key appears in the bundle) |
-| Analytics, trackers, external fonts | None |
+| Progress, saved ideas, notes, history | Your browser (`localStorage`, key `akili.v1`). In Claude, also your private per-user storage, which only you can read. |
+| Text sent to the AI | Pack topics, the idea you are working on, your teach-back answers and what you say in Call go to Claude when you use those features. When a pack is web-checked, Claude runs the searches. The page itself sends nothing to any other service. |
+| Voice | Speech-to-text and text-to-speech are done by the Claude platform. The page never records or stores audio. |
+| Fonts, analytics, trackers, CDNs | None. System fonts only, one HTML file, no third-party requests (checked by `tests/static.test.mjs`). |
 
-Because nothing is stored on a server, anyone who opens the public page sees an empty tool. The risk is the founder's own phone: if it's
-lost or the browser data is cleared, the data is gone. **Use Settings → Backup every evening.**
+To wipe your data in a browser, clear the site's storage. To export, use **Me → Copy backup**.
 
-Data-subject requests: **Traders → Export JSON/CSV** gives one trader their data, and **Traders → Delete** removes the trader and all their records.
+## Accuracy
 
-## Setup (all free)
-
-1. Get a Gemini API key from Google AI Studio. In Google Cloud, restrict the key to the Generative Language API.
-2. Turn on GitHub Pages: repo **Settings → Pages → Source: GitHub Actions**. Every push to `main` then tests, builds and deploys.
-3. Open the site on your phone, then go to **Settings**: paste the key and your contact for data questions.
-4. **Traders → Add**: send the consent message, and add the trader only after they reply `NAKUBALI`.
+The 20 seed cards were written by hand but are not source-checked. Generated packs show whether they were checked against web
+sources, how many, and a confidence level per card. All Swahili text is AI-written and has not been checked by a native speaker yet.
 
 ## Develop
 
 ```bash
-npm ci
-npm run dev        # http://localhost:5173
-npm test           # unit tests (amount reader, validation, summaries, scoreboard, export/delete)
-npm run build
-GEMINI_API_KEY=... npm run eval   # live: 30 real-style phrases against Gemini, must pass >= 90%
+npm install
+npm test
 ```
 
-The model is set in `src/lib/gemini.ts` (`DEFAULT_MODEL`, default `gemini-flash-latest`) and can be changed in Settings.
+`npm test` runs three suites in headless Chromium:
+
+- `static`: no external fonts, scripts, stylesheets or keys in the page.
+- `families`: packs stay together through jumps, queued packs, a language switch and a reload.
+- `call`: Call mode against a stand-in Claude runtime, including a browser that refuses to start the mic automatically.
+
+To view the page locally, open `index.html` in a browser or run `npm run serve`.
+
+## Deploy
+
+Turn on GitHub Pages in **Settings → Pages → Source: GitHub Actions**. Every push to `main` runs the tests and publishes `index.html`.
+The Pages copy has no AI, voice or sync (see the table above). The full version stays the Claude artifact.
+
+## History
+
+Until December 2026 this repository held Daftari Concierge, a tool for a WhatsApp concierge test with small sellers. That code is still
+in git history (commit `6131489`).
