@@ -223,6 +223,14 @@ details p{margin:8px 0 0;color:var(--ink2)}
 /* call */
 #call{position:absolute;inset:0;z-index:40;display:none;grid-template-rows:auto auto minmax(0,1fr) auto;background:radial-gradient(110% 55% at 50% 0%,rgba(228,107,84,.16),transparent 70%),var(--bg)}
 #cauto.on{background:var(--acc-t);border-color:color-mix(in srgb,var(--acc) 45%,transparent);color:var(--ink)}
+.mem p{margin:0 0 10px;color:var(--ink2);font-size:15px;line-height:1.55}
+.mem ul{margin:0;padding:0;list-style:none;display:grid;gap:2px}
+.mem li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;color:var(--ink2);padding:8px 0;border-top:1px solid var(--line)}
+.mem li button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line2);background:none;color:var(--mute);font-size:16px;line-height:1}
+.brief{display:grid;gap:10px;background:radial-gradient(90% 80% at 100% 0%,var(--acc-t),transparent 65%),var(--surf)}
+.brief h3{margin:0}
+.brief .tag{justify-self:start;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;color:#F0A493;background:var(--acc-t)}
+#briefAuto[aria-pressed=true]{color:var(--ink)}
 #call.on{display:grid;animation:fade .25s ease}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .ct{display:flex;align-items:flex-start;gap:12px;padding:16px 18px 6px;padding-top:max(16px,env(safe-area-inset-top))}
@@ -286,6 +294,7 @@ details p{margin:8px 0 0;color:var(--ink2)}
     <section class="view on" id="feed" aria-label="Feed"></section>
     <section class="view" id="learn" aria-label="Learn"><div class="pane">
       <div class="ph"><h2 data-t="paths">Your learning paths</h2><p data-t="learnHint"></p></div>
+      <div id="brief"></div>
       <div id="paths" style="display:grid;gap:14px"></div>
       <div id="weak"></div>
       <form id="gform" class="box" autocomplete="off">
@@ -346,8 +355,8 @@ sw:{feed:'Mlisho',learn:'Njia',me:'Mimi',ana:'Fikiria hivi',check:'Jipime',right
 };
 Object.assign(T.en,{nextUp:'comes next in your feed',learn:'Learn',lib:'Library',think:'Think',deep:'Deep dive',nextB:'Next',why:'Why it matters',core:'Core pack · not source-checked',webc:'Web-checked',srcs:'sources',unchk:'Not source-checked',conf:{high:'High confidence',medium:'Medium confidence',low:'Low confidence'},again:'Again',hard:'Hard',good:'Good',easy:'Easy',rateQ:'Correct. How easy was it?',dU:'d',moU:'mo',step:'Step',back:'Back',nextS:'Next',finish:'Finish',ddSec:{intro:'Introduction',found:'Foundations',lesson:'Lesson',ex:'Examples',counter:'Counterarguments',appl:'Application',assess:'Check yourself'},ddDone:'completed before',qph:'Search your ideas and notes',all:'All',savedF:'Saved',weakF:'Weak',strongF:'Strong',notesF:'With notes',notesL:'Your notes',noteP:'What this means to you, or how you will use it',hist:'Review history',memL:'Memory',nextR:'next review',empty:'Nothing here yet. Ideas appear here once you see them in the feed.',actions:'Actions taken',noteQ:'What happened? What did you learn?',saveNote:'Save note',skip:'Skip',weakAreas:'Weak areas',never:'not reviewed yet',ddL:'Deep dive'});
 Object.assign(T.sw,{nextUp:'kinafuata kwenye mlisho wako',learn:'Jifunze',lib:'Maktaba',think:'Fikiri',deep:'Kwa kina',nextB:'Endelea',why:'Kwa nini ni muhimu',core:'Kifurushi cha msingi · hakijahakikiwa kwa vyanzo',webc:'Imehakikiwa mtandaoni',srcs:'vyanzo',unchk:'Haijahakikiwa kwa vyanzo',conf:{high:'Uhakika mkubwa',medium:'Uhakika wa wastani',low:'Uhakika mdogo'},again:'Tena',hard:'Ngumu',good:'Vizuri',easy:'Rahisi',rateQ:'Sahihi. Ilikuwa rahisi kiasi gani?',dU:'siku',moU:'mwezi',step:'Hatua',back:'Rudi',nextS:'Endelea',finish:'Maliza',ddSec:{intro:'Utangulizi',found:'Misingi',lesson:'Somo',ex:'Mifano',counter:'Hoja za upinzani',appl:'Matumizi',assess:'Jipime'},ddDone:'ulishakamilisha',qph:'Tafuta mawazo na maelezo yako',all:'Yote',savedF:'Yaliyohifadhiwa',weakF:'Dhaifu',strongF:'Imara',notesF:'Yenye maelezo',notesL:'Maelezo yako',noteP:'Hili lina maana gani kwako, au utalitumiaje',hist:'Historia ya marudio',memL:'Kumbukumbu',nextR:'marudio yajayo',empty:'Bado hakuna kitu hapa. Mawazo yanaonekana hapa ukishayaona kwenye mlisho.',actions:'Vitendo ulivyofanya',noteQ:'Nini kilitokea? Umejifunza nini?',saveNote:'Hifadhi maelezo',skip:'Ruka',weakAreas:'Maeneo dhaifu',never:'bado hayajarudiwa',ddL:'Kwa kina'});
-Object.assign(T.en,{autoOn:'Hands-free on',autoOff:'Hands-free off',autoNo:'Your browser needs a tap to turn the mic on. Tap the mic to answer.',callNote:'Hands-free: the mic opens when the tutor finishes and sends when you pause. Tap the mic to cut in or to send sooner.',micFail:'The microphone stopped. Reason',retry:'The web-checked version came back broken. Trying once more without web search, so this pack will be marked not source-checked.',learnHint:'Finance, economics and AI. One stage at a time, in order.',libHint:'Every idea you have seen, with your notes and memory strength.',meHint:'Your minutes, recall and memory strength.',talk:'Talk',call:'Talk',callT:'Talk with your tutor',callFree:'Anything you are learning',cm:{explain:'Explain it',quiz:'Quiz me',argue:'Argue with me',chat:'Just talk'},cs:{idle:'Tap the mic to speak',listening:'Listening. Tap again when done',thinking:'Thinking',speaking:'Speaking. Tap the mic to cut in',off:'Type your reply below'},end:'End',you:'You',transcript:'Transcript',typeIt:'Type instead',stopTalk:'Stop',heard:'Did not catch that. Tap the mic and try again.',micDenied:'The microphone is off for this page, so typing is on instead.',micDismissed:'Microphone permission was dismissed. Tap the mic to ask again.',noteTag:'note'});
-Object.assign(T.sw,{autoOn:'Bila kugusa: imewashwa',autoOff:'Bila kugusa: imezimwa',autoNo:'Kivinjari chako kinahitaji uguse ili kuwasha maikrofoni. Gusa maikrofoni kujibu.',callNote:'Bila kugusa: maikrofoni inafunguka mwalimu akimaliza, na inatuma ukinyamaza. Gusa maikrofoni kukatiza au kutuma mapema.',micFail:'Maikrofoni imesimama. Sababu',retry:'Toleo lililohakikiwa mtandaoni limerudi na hitilafu. Inajaribu tena mara moja bila kutafuta mtandaoni, kwa hiyo kifurushi hiki kitaonyeshwa kuwa hakijahakikiwa kwa vyanzo.',learnHint:'Fedha, uchumi na AI. Hatua moja baada ya nyingine, kwa mpangilio.',libHint:'Kila wazo ulioliona, pamoja na maelezo yako na nguvu ya kumbukumbu.',meHint:'Dakika zako, ukumbukaji na nguvu ya kumbukumbu.',talk:'Ongea',call:'Mazungumzo',callT:'Ongea na mwalimu wako',callFree:'Chochote unachojifunza',cm:{explain:'Nieleze',quiz:'Nipime',argue:'Bishana nami',chat:'Tuzungumze tu'},cs:{idle:'Gusa maikrofoni uongee',listening:'Inasikiliza. Gusa tena ukimaliza',thinking:'Inafikiri',speaking:'Inaongea. Gusa maikrofoni kukatiza',off:'Andika jibu lako hapa chini'},end:'Maliza',you:'Wewe',transcript:'Maandishi ya mazungumzo',typeIt:'Andika badala yake',stopTalk:'Simamisha',heard:'Sikukusikia vizuri. Gusa maikrofoni ujaribu tena.',micDenied:'Maikrofoni imezimwa kwa ukurasa huu, kwa hiyo unaweza kuandika badala yake.',micDismissed:'Ruhusa ya maikrofoni ilifungwa. Gusa maikrofoni kuomba tena.',noteTag:'maelezo'});
+Object.assign(T.en,{memH:'What your tutor remembers',memS:'Built from your calls, Think arguments and explain-it-back answers. It shapes how Call and Think talk to you. Stored with your progress. Notes are kept in English.',memEmpty:'Nothing yet. Have a call or a Think session and it starts learning about you.',memPaused:'Memory is off: nothing new is saved and the tutor does not use it.',memOff:'Turn memory off',memOn:'Turn memory on',memClr:'Forget everything',memSure:'Tap again to forget everything',memGone:'Memory cleared.',memDel:'Forget this note',briefTag:'Daily',briefH:"Today's brief",briefS:'Three real news stories from this week, each turned into an idea you can use. Checked against web sources. Ready in 30 to 90 seconds.',briefMake:"Make today's brief",briefPlay:"Play today's brief",briefNo:'The daily brief needs web search, which only works inside Claude.',autoBriefOn:'Every day: on',autoBriefOff:'Every day: off',autoOn:'Hands-free on',autoOff:'Hands-free off',autoNo:'Your browser needs a tap to turn the mic on. Tap the mic to answer.',callNote:'Hands-free: the mic opens when the tutor finishes and sends when you pause. Tap the mic to cut in or to send sooner.',micFail:'The microphone stopped. Reason',retry:'The web-checked version came back broken. Trying once more without web search, so this pack will be marked not source-checked.',learnHint:'Finance, economics and AI. One stage at a time, in order.',libHint:'Every idea you have seen, with your notes and memory strength.',meHint:'Your minutes, recall and memory strength.',talk:'Talk',call:'Talk',callT:'Talk with your tutor',callFree:'Anything you are learning',cm:{explain:'Explain it',quiz:'Quiz me',argue:'Argue with me',chat:'Just talk'},cs:{idle:'Tap the mic to speak',listening:'Listening. Tap again when done',thinking:'Thinking',speaking:'Speaking. Tap the mic to cut in',off:'Type your reply below'},end:'End',you:'You',transcript:'Transcript',typeIt:'Type instead',stopTalk:'Stop',heard:'Did not catch that. Tap the mic and try again.',micDenied:'The microphone is off for this page, so typing is on instead.',micDismissed:'Microphone permission was dismissed. Tap the mic to ask again.',noteTag:'note'});
+Object.assign(T.sw,{memH:'Mwalimu wako anakumbuka nini',memS:'Imejengwa kutoka kwenye mazungumzo, mijadala ya Fikiri na maelezo yako. Inaathiri jinsi Ongea na Fikiri wanavyozungumza nawe. Imehifadhiwa pamoja na maendeleo yako. Maelezo yanahifadhiwa kwa Kiingereza.',memEmpty:'Bado hakuna kitu. Fanya mazungumzo au kipindi cha Fikiri na itaanza kukujua.',memPaused:'Kumbukumbu imezimwa: hakuna kipya kinachohifadhiwa na mwalimu haitumii.',memOff:'Zima kumbukumbu',memOn:'Washa kumbukumbu',memClr:'Sahau kila kitu',memSure:'Gusa tena kusahau kila kitu',memGone:'Kumbukumbu imefutwa.',memDel:'Sahau hili',briefTag:'Kila siku',briefH:'Habari za leo',briefS:'Habari tatu halisi za wiki hii, kila moja imegeuzwa kuwa wazo unaloweza kutumia. Imehakikiwa kwa vyanzo vya mtandaoni. Tayari ndani ya sekunde 30 hadi 90.',briefMake:'Tengeneza habari za leo',briefPlay:'Cheza habari za leo',briefNo:'Habari za kila siku zinahitaji kutafuta mtandaoni, kunakofanya kazi ndani ya Claude tu.',autoBriefOn:'Kila siku: imewashwa',autoBriefOff:'Kila siku: imezimwa',autoOn:'Bila kugusa: imewashwa',autoOff:'Bila kugusa: imezimwa',autoNo:'Kivinjari chako kinahitaji uguse ili kuwasha maikrofoni. Gusa maikrofoni kujibu.',callNote:'Bila kugusa: maikrofoni inafunguka mwalimu akimaliza, na inatuma ukinyamaza. Gusa maikrofoni kukatiza au kutuma mapema.',micFail:'Maikrofoni imesimama. Sababu',retry:'Toleo lililohakikiwa mtandaoni limerudi na hitilafu. Inajaribu tena mara moja bila kutafuta mtandaoni, kwa hiyo kifurushi hiki kitaonyeshwa kuwa hakijahakikiwa kwa vyanzo.',learnHint:'Fedha, uchumi na AI. Hatua moja baada ya nyingine, kwa mpangilio.',libHint:'Kila wazo ulioliona, pamoja na maelezo yako na nguvu ya kumbukumbu.',meHint:'Dakika zako, ukumbukaji na nguvu ya kumbukumbu.',talk:'Ongea',call:'Mazungumzo',callT:'Ongea na mwalimu wako',callFree:'Chochote unachojifunza',cm:{explain:'Nieleze',quiz:'Nipime',argue:'Bishana nami',chat:'Tuzungumze tu'},cs:{idle:'Gusa maikrofoni uongee',listening:'Inasikiliza. Gusa tena ukimaliza',thinking:'Inafikiri',speaking:'Inaongea. Gusa maikrofoni kukatiza',off:'Andika jibu lako hapa chini'},end:'Maliza',you:'Wewe',transcript:'Maandishi ya mazungumzo',typeIt:'Andika badala yake',stopTalk:'Simamisha',heard:'Sikukusikia vizuri. Gusa maikrofoni ujaribu tena.',micDenied:'Maikrofoni imezimwa kwa ukurasa huu, kwa hiyo unaweza kuandika badala yake.',micDismissed:'Ruhusa ya maikrofoni ilifungwa. Gusa maikrofoni kuomba tena.',noteTag:'maelezo'});
 const C=(id,c,en,sw)=>({id,c,en:{t:en[0],b:en[1],a:en[2],q:en[3],o:en[4]},sw:{t:sw[0],b:sw[1],a:sw[2],q:sw[3],o:sw[4]}});
 const SEED=[
 {id:'learn',m:'path',bg:'#f2c94c',ink:'#1d1700',title:{en:'How learning sticks',sw:'Jinsi elimu inavyokaa'},cards:[
@@ -457,10 +466,11 @@ const safeUrl=u=>typeof u==='string'&&/^https:\/\//i.test(u)?u:null;
 const linksHTML=srcs=>(srcs||[]).filter(s=>safeUrl(s.url)).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title||s.url)}</a>`).join('');
 const langName=()=>S.lang==='sw'?'natural, everyday Tanzanian Swahili':'plain English';
 
-let S={lang:'en',srs:{},saved:[],stats:{right:0,wrong:0,mr:0,mw:0},goalMin:20,gen:[],path:'fin',days:{},apply:{},teach:{},int:{},notes:{},hist:{},dd:{}};
+let S={lang:'en',srs:{},saved:[],stats:{right:0,wrong:0,mr:0,mw:0},goalMin:20,gen:[],path:'fin',days:{},apply:{},teach:{},int:{},notes:{},hist:{},dd:{},mem:{on:true,notes:[],profile:'',ts:0},brief:{},briefAuto:true};
 let RESET_NOW=false;try{if(localStorage.getItem('akili.reset')!=='r2'){localStorage.removeItem(KEY);localStorage.removeItem('akili.dd');localStorage.setItem('akili.reset','r2');RESET_NOW=Date.now()<Date.parse('2026-12-19T00:00:00+03:00')}}catch(e){}
 try{const l=JSON.parse(localStorage.getItem(KEY)||'null');if(l&&typeof l==='object')S={...S,...l,stats:{...S.stats,...(l.stats||{})}}}catch(e){}
 ['days','apply','teach','int','srs','notes','hist','dd'].forEach(k=>{if(!S[k]||typeof S[k]!=='object'||Array.isArray(S[k]))S[k]={}});
+if(!S.mem||typeof S.mem!=='object')S.mem={on:true,notes:[],profile:'',ts:0};if(!Array.isArray(S.mem.notes))S.mem.notes=[];if(typeof S.mem.on!=='boolean')S.mem.on=true;if(!S.brief||typeof S.brief!=='object')S.brief={};
 if(!Array.isArray(S.saved))S.saved=[];if(!Array.isArray(S.gen))S.gen=[];if(!PATHS.some(p=>p.id===S.path))S.path='fin';
 const L=()=>T[S.lang]||T.en;
 let PACKS=[],IDX={};
@@ -481,7 +491,7 @@ function nextStage(path){for(let i=0;i<path.stages.length;i++){const p=pathPack(
 /* storage */
 const R={ok:false,ref:null,db:null,uid:null,t:0,busy:false,again:false};
 const histDirty=new Set();
-function prog(){return{lang:S.lang,srs:S.srs,saved:S.saved,stats:S.stats,goalMin:S.goalMin,path:S.path,days:S.days,apply:S.apply,teach:S.teach,int:S.int,notes:S.notes,dd:S.dd}}
+function prog(){return{lang:S.lang,srs:S.srs,saved:S.saved,stats:S.stats,goalMin:S.goalMin,path:S.path,days:S.days,apply:S.apply,teach:S.teach,int:S.int,notes:S.notes,dd:S.dd,mem:S.mem,brief:{day:S.brief.day||null,pid:S.brief.pid||null},briefAuto:S.briefAuto}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(R.ok){clearTimeout(R.t);R.t=setTimeout(push,1500)}}
 async function push(){if(R.busy){R.again=true;return}R.busy=true;try{await R.ref.set(prog());for(const d of [...histDirty]){histDirty.delete(d);await R.db.doc(`data/users/${R.uid}/lists/hist/${d}`).set({d,ev:S.hist[d]||[]})}}catch(e){}R.busy=false;if(R.again){R.again=false;push()}}
 function day(d){d=d||today();if(!S.days[d])S.days[d]={sec:0,cards:0,app:0};const ks=Object.keys(S.days).sort();while(ks.length>90)delete S.days[ks.shift()];return S.days[d]}
@@ -682,6 +692,7 @@ function clean(v,meta){
   if(dn&&ds)p.do={en:dn,sw:ds};
   if(meta.path){p.path=meta.path;p.stage=meta.stage;const st=col.stages[meta.stage];p.title={en:st.t.en,sw:st.t.sw}}
   if(meta.remedial)p.remedial=true;
+  if(meta.brief){p.brief=true;p.day=meta.day;p.title={en:'Daily brief · '+dayLab(meta.day,'en'),sw:'Habari za leo · '+dayLab(meta.day,'sw')}}
   return p;
 }
 function packPrompt({topic,focus,level,ctx,remedial,search}){
@@ -711,11 +722,11 @@ async function makePack(meta,status){
   status(t.making);
   try{
     const prog=n=>status(`${t.writing}… ${n} ${t.chars}`);let p=null;
-    try{const r=await askJSON(packPrompt({...meta,search:SEARCH}),{search:true,onProgress:prog});
+    try{const r=await askJSON(meta.prompt||packPrompt({...meta,search:SEARCH}),{search:true,onProgress:prog});
       if(r.v&&typeof r.v.error==='string'){status(r.v.error.slice(0,200),true);return null}
       p=clean(r.v,{...meta,sources:r.sources});
     }catch(e){if(!SEARCH||(e&&(e.code==='rate_limited'||e.code==='not_granted')))throw e}
-    if(!p&&SEARCH){status(t.retry);const r2=await askJSON(packPrompt({...meta,search:false}),{search:false});
+    if(!p&&SEARCH&&!meta.brief){status(t.retry);const r2=await askJSON(packPrompt({...meta,search:false}),{search:false});
       if(r2.v&&typeof r2.v.error==='string'){status(r2.v.error.slice(0,200),true);return null}
       p=clean(r2.v,{...meta,sources:[]})}
     if(!p){status(t.bad,true);return null}
@@ -761,6 +772,7 @@ Reply in ${langName()}. Return only JSON: {"verdict":"solid"|"partial"|"weak","r
       it.res={verdict:vd,right:ls(v.right),missing:ls(v.missing),wrong:ls(v.wrong),tip:str(v&&v.tip,300)||''};
       const r=S.srs[it.id];if(r&&vd!=='solid'){r.due=today();if(vd==='weak'){r.box=1;r.lap=(r.lap||0)+1}r.ts=Date.now();if(!qq.includes(it.id))qq.splice(Math.min(4,qq.length),0,it.id)}
       S.teach[it.pid]={v:vd,ts:Date.now()};logH(it.id,'teach-'+vd);save();rerender(i);
+      memLearn('explain it back',`Idea: ${x.t}\nLearner's explanation: ${txt.slice(0,1500)}\nVerdict: ${vd}. Missing: ${it.res.missing.join('; ')||'nothing'}. Wrong: ${it.res.wrong.join('; ')||'nothing'}.`);
     }catch(err){b.disabled=false;line.textContent=errMsg(err);line.classList.add('err')}
     return;
   }
@@ -791,7 +803,7 @@ document.addEventListener('keydown',e=>{
 const sheet=$('#sheet'),shB=$('#shB'),shF=$('#shF'),shI=$('#shI');
 let sheetCtl=null,chat=null;
 function openSheet(title){ddState=null;$('#shT').textContent=title;$('#shT').dataset.key='';shB.innerHTML='';shF.classList.remove('on');sheet.classList.add('on');$('#shX').focus()}
-function closeSheet(){ddState=null;sheet.classList.remove('on');if(sheetCtl)sheetCtl.abort();sheetCtl=null;chat=null}
+function closeSheet(){chatLearn(chat,'argument');ddState=null;sheet.classList.remove('on');if(sheetCtl)sheetCtl.abort();sheetCtl=null;chat=null}
 $('#shX').addEventListener('click',closeSheet);
 const DDK='akili.dd';let DDC={};try{DDC=JSON.parse(localStorage.getItem(DDK)||'{}')||{}}catch(e){}
 function saveDD(){try{const ks=Object.keys(DDC);while(ks.length>40)delete DDC[ks.shift()];localStorage.setItem(DDK,JSON.stringify(DDC))}catch(e){}}
@@ -850,9 +862,10 @@ function openChallenge(c){
   shB.querySelector('.modes').addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(!m)return;if(m.dataset.m==='voice'){openCall(c,'argue');return}shB.querySelectorAll('.modes button').forEach(q=>q.classList.toggle('on',q===m));startChat(c,m.dataset.m)});
 }
 async function startChat(c,mode){
+  chatLearn(chat,'argument');
   const t=L();shB.querySelectorAll('.msg,.status').forEach(n=>n.remove());
   const role=mode==='argue'?'You are a sharp, honest sparring partner. Make the strongest fair case against the idea below, or show where it fails in real life, especially in Tanzania if relevant. Do not strawman. End with one pointed question for the learner. In later turns, credit good points and say plainly why weak points are weak. Never agree just to be nice.':'You are a demanding tutor. Ask the learner one question about the idea below that needs reasoning, not recall, for example applying it to a new situation in their life in Tanzania. After each answer, judge it honestly, explain briefly, then ask a harder follow-up.';
-  chat={c,msgs:[{role:'user',content:`${role}\nKeep every reply under 120 words. Reply in ${langName()}.\n\nIdea: ${c.en.t}\n${c.en.b}\n\nStart now.`}]};
+  chat={c,msgs:[{role:'user',content:`${role}\nKeep every reply under 120 words. Reply in ${langName()}.\n\nIdea: ${c.en.t}\n${c.en.b}\n\n${memCtx()}\n\nStart now.`}]};
   shF.classList.add('on');shI.placeholder=t.replyP;await turn();
 }
 async function turn(){
@@ -863,6 +876,82 @@ async function turn(){
   catch(e){if(chat===my)d.textContent=errMsg(e)}
 }
 shF.addEventListener('submit',e=>{e.preventDefault();const v=shI.value.trim();if(!v||!chat)return;shI.value='';addMsg(v,true);chat.msgs.push({role:'user',content:v.slice(0,1500)});turn()});
+
+/* tutor memory: what the tutor remembers about you, from calls, arguments and teach-backs */
+function memCtx(){
+  if(!S.mem.on)return '';
+  const out=[];
+  const weak=Object.keys(S.srs).filter(id=>IDX[id]&&(S.srs[id].lap||0)>0).sort((a,b)=>S.srs[b].lap-S.srs[a].lap).slice(0,5).map(id=>`${IDX[id].c.en.t} (missed ${S.srs[id].lap} times)`);
+  const tb=Object.entries(S.teach).filter(([pid,v])=>pk(pid)&&v&&v.v&&v.v!=='self').sort((a,b)=>(b[1].ts||0)-(a[1].ts||0)).slice(0,4).map(([pid,v])=>`${pk(pid).title.en}: ${v.v}`);
+  const ints=Object.entries(S.int).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([pid])=>pk(pid)&&pk(pid).title.en).filter(Boolean);
+  const acts=Object.keys(S.apply).filter(id=>S.apply[id]&&S.apply[id].done&&pk(id)).slice(-3).map(id=>pk(id).title.en);
+  if(S.mem.profile)out.push('Profile: '+S.mem.profile);
+  if(S.mem.notes.length)out.push('Notes from earlier sessions:\n- '+S.mem.notes.slice(-12).map(n=>n.t).join('\n- '));
+  if(weak.length)out.push('Ideas they keep missing in quizzes: '+weak.join('; '));
+  if(tb.length)out.push('Recent explain-it-back results: '+tb.join('; '));
+  if(ints.length)out.push('What they explore most: '+ints.join(', '));
+  if(acts.length)out.push('Real-world actions they took: '+acts.join(', '));
+  out.push('Current learning path: '+curPath().title.en);
+  return `What you remember about this learner. Use it naturally to build on earlier sessions and target weak spots; do not recite it back:\n${out.join('\n')}`;
+}
+let memBusy=false;
+const transcript=msgs=>msgs.slice(1).map(m=>(m.role==='user'?'Learner: ':'Tutor: ')+m.content).join('\n');
+const userTurns=msgs=>msgs.slice(1).filter(m=>m.role==='user').length;
+async function memLearn(kind,text){
+  if(!S.mem.on||!SAMPLE||memBusy)return;const txt=String(text||'').trim();if(txt.length<40)return;memBusy=true;
+  try{
+    const v=await SAMPLE.json(`You keep a tutor's private memory about one learner, so future sessions can build on this one.
+Current profile: ${S.mem.profile||'(none yet)'}
+Existing notes:
+${S.mem.notes.slice(-15).map(n=>'- '+n.t).join('\n')||'(none)'}
+New session (${kind}):
+"""${txt.slice(-6000)}"""
+Write 0 to 3 new notes worth remembering for teaching: misconceptions, ideas now understood, how they like to learn, goals or interests they stated. Each note under 20 words, in English, specific (name the idea). Skip anything already covered by the existing notes. Never record sensitive personal details: health, religion, politics, exact amounts of their money, account numbers, passwords, or other people's names. Then rewrite the profile in at most 3 sentences.
+Return only JSON: {"notes":["..."],"profile":"..."}`,{modelTier:'quick'});
+    const ns=Array.isArray(v&&v.notes)?v.notes.map(x=>str(x,200)).filter(Boolean).slice(0,3):[];const pr=str(v&&v.profile,600);
+    if(!ns.length&&!pr)return;
+    const now=Date.now();S.mem.notes=S.mem.notes.concat(ns.map((t,k)=>({t,ts:now+k,src:kind}))).slice(-40);if(pr)S.mem.profile=pr;S.mem.ts=now;save();if(tab==='me')renderMe();
+  }catch(e){}finally{memBusy=false}
+}
+function chatLearn(ch,kind){if(ch&&userTurns(ch.msgs)>=1)memLearn(kind,transcript(ch.msgs))}
+
+/* daily brief: three real news items from this week, each turned into a concept */
+const MON={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],sw:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ago','Sep','Okt','Nov','Des']};
+const dayLab=(d,lg)=>`${+d.slice(8)} ${MON[lg][+d.slice(5,7)-1]}`;
+function briefPrompt(){
+  return `You write a daily brief for a scrolling learning app used by a curious adult in Tanzania who is learning finance, economics and AI.
+Today is ${today()}. Search the web for real news from the last 7 days in finance, economics or artificial intelligence. Prefer items that matter in Tanzania or East Africa, plus at most one major global story. Use reputable sources: official statements, central banks, statistics offices and established news outlets.
+${memCtx()}
+Pick 3 news items. Connect each one to a concept the learner is studying or should know, and teach the concept through the news.
+Rules:
+- Only use events you found in this session's search results, with their dates. Never invent events, numbers, names or quotes. If a number is uncertain, leave it out.
+- t: the concept, at most 7 words. b: 45 to 70 words: what happened (with its date, such as "On 18 December") and the concept it shows. a: an everyday analogy of 15 to 35 words. w: why it matters to the learner, one sentence of 12 to 25 words.
+- cf (beside c): "high", "medium" or "low", your honest confidence that the card is accurate.
+- q: one multiple-choice question that tests the concept, not trivia about the news. o: exactly 3 options. c: index (0, 1 or 2) of the correct option. Vary where the correct answer sits.
+- do: one small action the learner can take today, 15 to 35 words.
+- Give every text in English (en) and in natural, everyday Tanzanian Swahili (sw). Options in the same order in both languages.
+If you cannot find 3 real items from the last 7 days, return {"error":"short reason"} instead.
+Return only the JSON object, in this shape:
+{"title":{"en":"","sw":""},"do":{"en":"","sw":""},"cards":[{"c":0,"cf":"high","en":{"t":"","b":"","a":"","w":"","q":"","o":["","",""]},"sw":{"t":"","b":"","a":"","w":"","q":"","o":["","",""]}}]}`;
+}
+let briefBusy=false;
+function briefToday(){return S.brief&&S.brief.day===today()&&pk(S.brief.pid)?pk(S.brief.pid):null}
+async function makeBrief(auto,status){
+  const t=L();status=status||(()=>{});
+  if(!SAMPLE||!SEARCH){status(t.briefNo,true);return}
+  const have=briefToday();if(have){playPack(have.id,auto?'next':'now');return}
+  if(briefBusy){status(t.making);return}briefBusy=true;
+  if(auto){S.brief={...(S.brief||{}),tried:today()};save()}
+  try{
+    const p=await makePack({topic:'Daily brief '+today(),brief:true,day:today(),prompt:briefPrompt(),level:'beg'},status);
+    if(p){S.brief={day:today(),pid:p.id};save();playPack(p.id,auto&&tab==='feed'?'next':'now')}
+  }finally{briefBusy=false;if(tab==='learn')renderLearn()}
+}
+function autoBrief(){if(SAMPLE&&SEARCH&&S.briefAuto!==false&&!briefToday()&&(S.brief||{}).tried!==today())makeBrief(true)}
+function renderBrief(){
+  const t=L(),lg=S.lang,b=briefToday();
+  $('#brief').innerHTML=SEARCH?`<div class="box brief"><span class="tag">${t.briefTag} · ${dayLab(today(),lg)}</span><h3>${t.briefH}</h3><p class="note">${b?esc(b.title[lg]):t.briefS}</p><div class="row"><button class="btn" id="briefGo" type="button">${b?t.briefPlay:t.briefMake}</button><button class="sug" id="briefAuto" type="button" aria-pressed="${S.briefAuto!==false}">${S.briefAuto!==false?t.autoBriefOn:t.autoBriefOff}</button></div><p class="stat-line" id="briefSt" aria-live="polite"></p></div>`:'';
+}
 
 /* voice: dictation into any field */
 const ttsStop=()=>{try{const p=TTS&&TTS.stop();if(p&&p.catch)p.catch(()=>{})}catch(e){}};
@@ -907,6 +996,7 @@ function callCtx(){
 function callPrompt(){return `${CROLE[CALL.mode]}
 This is a spoken voice conversation: your words are read aloud. At most three short sentences and under 70 words per reply. Plain spoken language: no lists, headings, markdown, symbols or emoji. Say numbers and currencies the way a person would say them. Keep facts accurate, and if you are not sure of something, say so. End each reply with one question or prompt for the learner, unless they want to stop. The learner's words come from speech recognition and may contain recognition mistakes, so read them sensibly. Reply in ${langName()}.
 ${callCtx()}
+${memCtx()}
 Begin now with one short greeting sentence, then start.`}
 function cState(st,msg){
   CALL.st=st;const t=L();$('#orb').className='orb '+st;
@@ -938,7 +1028,7 @@ function cSend(text){
 }
 function cFinish(){clearTimeout(CALL.silT);const txt=(CALL.buf||CALL.part||'').trim();CALL.buf='';CALL.part='';if(txt)cSend(txt);else cState('idle',CALL.autoTry?(CALL.autoBlocked?L().autoNo:null):L().heard)}
 function cModes(){const t=L();$('#callModes').innerHTML=Object.entries(t.cm).map(([k,l])=>`<button type="button" data-cm="${k}" class="${k===CALL.mode?'on':''}">${esc(l)}</button>`).join('')}
-function cBegin(){CALL.msgs=[{role:'user',content:callPrompt()}];$('#clog').innerHTML='';$('#cyou').textContent='';$('#csay').textContent='';cAsk()}
+function cBegin(){if(userTurns(CALL.msgs||[])>=1)memLearn('voice call',transcript(CALL.msgs));CALL.msgs=[{role:'user',content:callPrompt()}];$('#clog').innerHTML='';$('#cyou').textContent='';$('#csay').textContent='';cAsk()}
 function openCall(c,mode){
   const t=L();if(!SAMPLE){toast(t.noai);return}
   if(talking)ttsStop();closeSheet();
@@ -952,6 +1042,7 @@ function endCall(){
   CALL.on=false;CALL.turn++;clearTimeout(CALL.silT);if(CALL.ctl)CALL.ctl.abort();CALL.ctl=null;
   if(wasS||talking)ttsStop();if(wasL&&DICT)DICT.stop().catch(()=>{});
   CALL.st='idle';$('#call').classList.remove('on');
+  if(userTurns(CALL.msgs)>=1)memLearn('voice call',transcript(CALL.msgs));CALL.msgs=[];
 }
 $('#cend').addEventListener('click',endCall);
 $('#cmic').addEventListener('click',()=>{
@@ -980,7 +1071,7 @@ $('#lang').addEventListener('click',()=>{S.lang=S.lang==='en'?'sw':'en';save();i
 /* learn tab */
 function weakCards(){return Object.keys(S.srs).filter(id=>IDX[id]&&(S.srs[id].lap||0)>=1).sort((a,b)=>(S.srs[b].lap||0)-(S.srs[a].lap||0)).slice(0,5)}
 function renderLearn(){
-  const t=L(),lg=S.lang;
+  const t=L(),lg=S.lang;renderBrief();
   $('#paths').innerHTML=PATHS.map(pa=>{
     const foc=pa.id===S.path;let doneN=0;
     const lis=pa.stages.map((st,i)=>{const p=pathPack(pa,i);const n=p?p.cards.filter(c=>S.srs[c.id]).length:0;const d=p&&n===p.cards.length;if(d)doneN++;return `<li class="${d?'done':''}"><b>${d?'✓':i+1}</b><span>${esc(st.t[lg])}</span><small>${p?n+'/'+p.cards.length:t.notYet}</small></li>`}).join('');
@@ -1001,6 +1092,8 @@ $('#learn').addEventListener('click',async e=>{
     for(let i=0;i<pa.stages.length;i++){const p=pathPack(pa,i);if(p&&!packDone(p)){playPack(p.id,'now');return}if(!p){cn.disabled=true;const np=await makePack(stageMeta(pa,i),(m,err)=>{line.textContent=m;line.classList.toggle('err',!!err)});cn.disabled=false;if(np)playPack(np.id,tab==='learn'?'now':'next');return}}
     const p=pathPack(pa,0);if(p)playPack(p.id,'now');return;
   }
+  if(e.target.id==='briefGo'){const btn=e.target,line=$('#briefSt');btn.disabled=true;await makeBrief(false,(m,err)=>{line.textContent=m||'';line.classList.toggle('err',!!err)});btn.disabled=false;return}
+  if(e.target.id==='briefAuto'){S.briefAuto=S.briefAuto===false;save();renderBrief();return}
   if(e.target.id==='refresh'){
     const w=weakCards();if(!w.length)return;const btn=e.target;btn.disabled=true;const line=$('#wstat');
     const pa=curPath();const top=Object.entries(S.int).sort((a,b)=>b[1]-a[1])[0];const ti=top&&pk(top[0])?pk(top[0]).title.en:pa.title.en;
@@ -1038,11 +1131,15 @@ function renderMe(){
 <div><label for="goal">${t.goal}</label><select id="goal">${[10,15,20,30,45].map(n=>`<option value="${n}"${n===S.goalMin?' selected':''}>${n} ${t.per}</option>`).join('')}</select></div>
 <div class="row"><button class="btn ghost" id="bk">${t.backup}</button></div>
 <p class="note" id="bkst">${R.ok?t.synced:t.local}</p>
+${SAMPLE?`<div><h3>${t.memH}</h3><p class="note" style="margin-bottom:12px">${t.memS}</p><div class="box mem">${S.mem.on?'':`<p class="note">${t.memPaused}</p>`}${S.mem.profile?`<p>${esc(S.mem.profile)}</p>`:''}${S.mem.notes.length?`<ul>${S.mem.notes.slice().reverse().map(n=>`<li><span>${esc(n.t)}</span><button type="button" data-mdel="${n.ts}" aria-label="${esc(t.memDel)}">×</button></li>`).join('')}</ul>`:(S.mem.profile?'':`<p class="note">${t.memEmpty}</p>`)}</div><div class="row" style="margin-top:10px"><button class="btn ghost" id="memTog" type="button">${S.mem.on?t.memOff:t.memOn}</button><button class="btn ghost" id="memClr" type="button">${t.memClr}</button></div></div>`:''}
 <p class="note">${t.aiNote}</p>`;
 }
 $('#mepane').addEventListener('change',e=>{if(e.target.id==='goal'){S.goalMin=+e.target.value;save();hdr();renderMe()}});
 $('#mepane').addEventListener('click',async e=>{
   const d=e.target.closest('[data-done]');if(d){S.apply[d.dataset.done]={done:Date.now(),day:today()};day().app++;save();renderMe();return}
+  const md=e.target.closest('[data-mdel]');if(md){S.mem.notes=S.mem.notes.filter(n=>String(n.ts)!==md.dataset.mdel);S.mem.ts=Date.now();save();renderMe();return}
+  if(e.target.id==='memTog'){S.mem.on=!S.mem.on;S.mem.ts=Date.now();save();renderMe();return}
+  if(e.target.id==='memClr'){const b=e.target;if(b.dataset.sure){S.mem={on:S.mem.on,notes:[],profile:'',ts:Date.now()};save();renderMe();toast(L().memGone)}else{b.dataset.sure='1';b.textContent=L().memSure;setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent=L().memClr}},4000)}return}
   if(e.target.id!=='bk')return;try{await navigator.clipboard.writeText(JSON.stringify(S));$('#bkst').textContent=L().copied}catch(err){$('#bkst').textContent=L().nocopy}});
 
 /* library */
@@ -1097,6 +1194,9 @@ function merge(r){
   for(const [id,v] of Object.entries(r.teach||{})){const l=S.teach[id];if(!l||(v.ts||0)>(l.ts||0))S.teach[id]=v}
   for(const [id,v] of Object.entries(r.int||{}))S.int[id]=Math.max(S.int[id]||0,v||0);
   for(const [id,v] of Object.entries(r.notes||{}))if(!S.notes[id]&&typeof v==='string')S.notes[id]=v;
+  if(r.mem&&typeof r.mem==='object'&&Array.isArray(r.mem.notes)&&(r.mem.ts||0)>(S.mem.ts||0))S.mem={on:r.mem.on!==false,notes:r.mem.notes,profile:r.mem.profile||'',ts:r.mem.ts};
+  if(r.brief&&r.brief.day&&r.brief.pid&&(!S.brief.day||r.brief.day>S.brief.day))S.brief={day:r.brief.day,pid:r.brief.pid};
+  if(typeof r.briefAuto==='boolean')S.briefAuto=r.briefAuto;
   for(const [k,v] of Object.entries(r.dd||{})){const l=S.dd[k];if(v&&(!l||(v.ts||0)>(l.ts||0)))S.dd[k]=v}
   if(r.goalMin)S.goalMin=r.goalMin;if(r.path&&PATHS.some(p=>p.id===r.path)&&r.path!==S.path){S.path=r.path;ch=true}
   if(r.lang&&r.lang!==S.lang){S.lang=r.lang;ch=true}
@@ -1123,7 +1223,7 @@ async function initDb(){
   }catch(e){}
 }
 use('tts').then(t=>{if(!t)return;TTS=t;document.body.classList.add('has-tts');try{t.onState(({state})=>{talking=state==='speaking';document.body.classList.toggle('talk',talking)})}catch(e){}});
-use('sample').then(async s=>{if(!s)return;SAMPLE=s;document.body.classList.add('has-ai');try{const l=await s.limits();SEARCH=!!(l&&l.webSearch)}catch(e){}if(tab==='feed')renderAll(Math.max(act,0))});
+use('sample').then(async s=>{if(!s)return;SAMPLE=s;document.body.classList.add('has-ai');try{const l=await s.limits();SEARCH=!!(l&&l.webSearch)}catch(e){}if(tab==='feed')renderAll(Math.max(act,0));if(tab==='learn')renderLearn();if(tab==='me')renderMe();setTimeout(autoBrief,8000)});
 use('dictation').then(d=>{if(!d)return;DICT=d;document.body.classList.add('has-mic');if(CALL.on&&!CALL.typing)cState(CALL.st);
   try{
     d.onFinal(({text})=>{if(!text)return;

@@ -1,4 +1,4 @@
-const suites = ['static', 'families', 'call'];
+const suites = ['static', 'families', 'call', 'memory'];
 let failed = 0;
 for (const s of suites) {
   console.log(`\n${s}`);
