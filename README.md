@@ -14,6 +14,8 @@ The live version runs as a Claude artifact. This repository holds the same page,
 | **Memory** | Spaced repetition (Leitner boxes: 1, 3, 7, 16, 35 and 90 days). After a correct answer you grade it Hard, Good or Easy. |
 | **Deep dive, Think, Simpler** | A structured nine-step lesson on one idea, an AI sparring partner that argues against it, and a simpler rewrite. |
 | **Call** | A spoken conversation with a tutor. Hands-free: the mic opens when the tutor finishes and sends when you pause. Tap to cut in. |
+| **Tutor memory** | After a call, a Think argument or an explain-it-back answer, Claude writes up to three short notes about how you learn (misconceptions, what clicked, stated goals) and a three-sentence profile. Call, Think and the daily brief read them, along with the ideas you keep missing. You can see, delete, pause or wipe them on **Me**. Personal details are excluded by instruction, but that is not guaranteed. |
+| **Daily brief** | One tap on **Learn** (or automatically once a day): Claude searches the web for three finance, economics or AI news stories from the last seven days and turns each into a card that teaches a concept, with a quiz and an action. It is labelled as web-checked, like other packs. |
 | **Library and Me** | Search your ideas and notes, weak spots, review history, minutes per day and recall rates. |
 
 ## Where it works
@@ -22,7 +24,8 @@ The live version runs as a Claude artifact. This repository holds the same page,
 |---|---|---|
 | Seed packs, quizzes, spaced repetition, library, progress | Yes | Yes |
 | Progress synced across devices | Yes, in your private Claude storage | No, this browser only |
-| Writing new packs, Deep dive, Think, Simpler, teach-back feedback | Yes | No (the buttons are hidden) |
+| Writing new packs, Deep dive, Think, Simpler, teach-back feedback, tutor memory | Yes | No (the buttons are hidden) |
+| Daily brief | Only when the platform grants web search | No |
 | Listen and Call (voice out) | Yes | No |
 | Voice input (mic) | Chrome-based browsers and the Claude desktop app only. The Claude phone app may not support it: use your phone keyboard's mic instead. | No |
 
@@ -36,6 +39,7 @@ This is technical hygiene, not a legal compliance statement.
 |---|---|
 | Progress, saved ideas, notes, history | Your browser (`localStorage`, key `akili.v1`). In Claude, also your private per-user storage, which only you can read. |
 | Text sent to the AI | Pack topics, the idea you are working on, your teach-back answers and what you say in Call go to Claude when you use those features. When a pack is web-checked, Claude runs the searches. The page itself sends nothing to any other service. |
+| Tutor memory | Short notes and a profile in the same progress record (field `mem`), synced like the rest. To build them, Claude reads the transcript of the session that just ended. Turn memory off on **Me** to stop both the note writing and its use in prompts. |
 | Voice | Speech-to-text and text-to-speech are done by the Claude platform. The page never records or stores audio. |
 | Fonts, analytics, trackers, CDNs | None. System fonts only, one HTML file, no third-party requests (checked by `tests/static.test.mjs`). |
 
